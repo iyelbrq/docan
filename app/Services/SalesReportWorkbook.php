@@ -186,7 +186,7 @@ class SalesReportWorkbook
         if ($provider === 'HANDPHONE' || str_contains($type, 'handphone')) {
             return 'Handphone';
         }
-        if (in_array($provider, ['MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true)) {
+        if (in_array($provider, ['BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true)) {
             $action = $this->actionLabel($transaction->transaction_action ?? null);
 
             return "Perbankan ({$action})";
@@ -211,7 +211,7 @@ class SalesReportWorkbook
         }
 
         $provider = strtoupper((string) ($transaction->provider ?? ''));
-        $isFinancial = in_array($provider, ['DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'BRILINK', 'LINKAJA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true);
+        $isFinancial = in_array($provider, ['DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'BRILINK', 'LINKAJA', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true);
 
         if ($isFinancial) {
             $action = $this->actionLabel($transaction->transaction_action ?? null);

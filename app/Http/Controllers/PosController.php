@@ -19,9 +19,9 @@ class PosController extends Controller
 {
     private const CASHIER_PRICE_OVERRIDE_CATEGORIES = ['Voucher Internet', 'Aksesoris HP', 'Handphone'];
 
-    private const DIRECT_PROVIDERS = ['TELKOMSEL', 'BYU', 'INDOSAT', 'XL', 'TRI', 'SMARTFREN', 'AXIS', 'LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'PPOB', 'BRILINK', 'DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI', 'PLN', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'];
+    private const DIRECT_PROVIDERS = ['TELKOMSEL', 'BYU', 'INDOSAT', 'XL', 'TRI', 'SMARTFREN', 'AXIS', 'LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'PPOB', 'BRILINK', 'DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI', 'PLN', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'];
 
-    private const E_WALLET_PROVIDERS = ['LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'BRILINK', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'];
+    private const E_WALLET_PROVIDERS = ['LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'BRILINK', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'];
 
     private const RECHARGE_PROVIDERS = ['DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI'];
 
@@ -60,6 +60,7 @@ class PosController extends Controller
             ['id' => 'BRILINK', 'name' => 'BRILink', 'logo' => 'brilink.svg', 'color' => '#165baa', 'soft' => '#edf5ff'],
             ['id' => 'PPOB', 'name' => 'PPOB', 'logo' => 'ppob.svg', 'color' => '#7667a7', 'soft' => '#f3f0fb'],
             ['id' => 'LINKAJA', 'name' => 'LinkAja', 'logo' => 'linkaja.webp', 'color' => '#e1252a', 'soft' => '#fff0f0'],
+            ['id' => 'BCA', 'name' => 'Bank BCA', 'logo' => 'bca.svg', 'color' => '#0060af', 'soft' => '#edf5ff'],
             ['id' => 'MANDIRI', 'name' => 'Bank Mandiri', 'logo' => 'mandiri.svg', 'color' => '#15469b', 'soft' => '#eef4ff'],
             ['id' => 'BRI', 'name' => 'Bank BRI', 'logo' => 'bri.svg', 'color' => '#00529c', 'soft' => '#edf7ff'],
             ['id' => 'BNI', 'name' => 'Bank BNI', 'logo' => 'bni.svg', 'color' => '#e96b24', 'soft' => '#fff3eb'],
@@ -615,7 +616,7 @@ class PosController extends Controller
 
     private function ensureDirectIdentifier(?string $identifier, string $provider): void
     {
-        if (! in_array($provider, ['LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'PPOB', 'BRILINK', 'DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true)) {
+        if (! in_array($provider, ['LINKAJA', 'DANA', 'OVO', 'GOPAY', 'SHOPEEPAY', 'MAXIM', 'PPOB', 'BRILINK', 'DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA'], true)) {
             return;
         }
         if (strlen(trim((string) $identifier)) >= 4) {
@@ -624,7 +625,7 @@ class PosController extends Controller
 
         $message = match ($provider) {
             'PPOB' => 'Masukkan ID pelanggan PPOB.',
-            'BRILINK', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA' => 'Masukkan nomor VA atau rekening tujuan.',
+            'BRILINK', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'BTN', 'SEABANK', 'BANK_JAGO', 'ICBC', 'CCB', 'BANK_OF_CHINA' => 'Masukkan nomor VA atau rekening tujuan.',
             'DIGIPOS', 'SIDIVA', 'ISIMPEL', 'RITA', 'MULTI' => 'Masukkan nomor pelanggan tujuan.',
             default => 'Masukkan nomor akun e-wallet pelanggan.',
         };

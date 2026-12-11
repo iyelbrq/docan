@@ -1,4 +1,4 @@
-const CACHE = "docan-v144";
+const CACHE = "docan-v145";
 const ASSETS = [
     "/css/app.css?v=76",
     "/css/upgrade.css?v=76",
@@ -20,7 +20,7 @@ const ASSETS = [
     "/css/business.css?v=76",
     "/css/business-extra.css?v=78",
     "/css/transaction-sync.css?v=2",
-    "/js/app.js?v=102",
+    "/js/app.js?v=103",
     "/js/transaction-sync.js?v=2",
     "/js/product-stock.js?v=1",
     "/icon-192.png",
@@ -32,6 +32,7 @@ const ASSETS = [
     "/img/xl.svg",
     "/img/tri.svg",
     "/img/smartfren-official.svg",
+    "/img/bca.svg",
     "/img/mandiri.svg",
     "/img/bri.svg",
     "/img/bni.svg",

@@ -1573,3 +1573,23 @@ html {
 .sf-active-rate.rate-good { color:#397333 }
 .sf-active-rate.rate-mid  { color:#8a6010 }
 .sf-active-rate.rate-low  { color:#c0392b }
+
+.sf-ranking-toolbar { margin-bottom:14px }
+.sf-filter-form { display:flex;gap:10px;align-items:center;flex-wrap:wrap }
+.sf-filter-form select,
+.sf-filter-form input[type="search"] {
+    height:38px;padding:0 12px;border:1px solid #dfd6c8;border-radius:10px;background:#fff;font-size:13px;font-family:inherit
+}
+.sf-filter-form select { min-width:160px }
+.sf-filter-form input[type="search"] { min-width:260px }
+.sf-filter-form button {
+    height:38px;padding:0 16px;border:none;border-radius:10px;background:#2b2638;color:#fff;font-weight:700;font-size:13px;cursor:pointer
+}
+.sf-filter-form button:hover { background:#3f3750 }
+.sf-filter-form a { font-size:12px;font-weight:700;color:#c0392b;text-decoration:none;margin-left:4px }
+.area-badge {
+    display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis
+}
+.area-badge.branch { background:#f4ebff;color:#6b21a8 }
+.area-badge.cluster { background:#e0f2fe;color:#0369a1 }
+.area-badge.regency { background:#fef3c7;color:#92400e }

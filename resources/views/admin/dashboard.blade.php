@@ -127,10 +127,37 @@
                 <div class="admin-panel-head">
                     <div>
                         <h2>Ranking Sales Force</h2>
-                        <p>Peringkat SF berdasarkan jumlah outlet aktif · Outlet aktif = ≥4 transaksi dalam 10 hari terakhir</p>
+                        <p>{{ $sfRankingMode === 'region' ? 'Mode Breakdown Wilayah: Peringkat dihitung per SF di setiap Kabupaten · Outlet aktif = ≥4 transaksi dalam 10 hari terakhir' : 'Mode Akumulasi Total: Peringkat 1 baris per SF (akumulasi seluruh outlet) · Outlet aktif = ≥4 transaksi dalam 10 hari terakhir' }}</p>
                     </div>
-                    <span class="admin-count">{{ count($sfRanking) }} SF</span>
+                    <span class="admin-count">{{ count($sfRanking) }} {{ $sfRankingMode === 'region' ? 'Baris Area' : 'SF' }}</span>
                 </div>
+
+                <nav class="user-directory-tabs" aria-label="Pilih mode ranking">
+                    <a href="{{ route('admin.sf-ranking', array_filter(['view'=>'sf', 'branch'=>request('branch'), 'sf_search'=>request('sf_search')])) }}" @class(['active' => $sfRankingMode === 'sf'])>
+                        <span>Akumulasi Total per SF</span>
+                    </a>
+                    <a href="{{ route('admin.sf-ranking', array_filter(['view'=>'region', 'branch'=>request('branch'), 'sf_search'=>request('sf_search')])) }}" @class(['active' => $sfRankingMode === 'region'])>
+                        <span>Breakdown per Wilayah</span>
+                    </a>
+                </nav>
+
+                <div class="directory-toolbar sf-ranking-toolbar">
+                    <form method="GET" action="{{ route('admin.sf-ranking') }}" class="sf-filter-form">
+                        <input type="hidden" name="view" value="{{ $sfRankingMode }}">
+                        <select name="branch" onchange="this.form.submit()">
+                            <option value="">Semua Branch</option>
+                            @foreach($branches as $b)
+                                <option value="{{ $b }}" @selected(request('branch') === $b)>Branch {{ $b }}</option>
+                            @endforeach
+                        </select>
+                        <input type="search" name="sf_search" value="{{ request('sf_search') }}" placeholder="Cari SF Code, nama, kabupaten, cluster...">
+                        <button type="submit">Cari</button>
+                        @if(request()->filled('branch') || request()->filled('sf_search'))
+                            <a href="{{ route('admin.sf-ranking', ['view' => $sfRankingMode]) }}">Reset</a>
+                        @endif
+                    </form>
+                </div>
+
                 <div class="admin-table-wrap sf-ranking-table">
                     <table>
                         <thead>
@@ -138,10 +165,13 @@
                                 <th>#</th>
                                 <th>SF Code</th>
                                 <th>Nama SF</th>
+                                <th>Branch</th>
+                                <th>Cluster</th>
+                                <th>Kabupaten</th>
                                 <th>Total Outlet</th>
                                 <th>Outlet Aktif</th>
-                                <th>Sudah Approved</th>
-                                <th>Total Transaksi</th>
+                                <th>Approved</th>
+                                <th>Total Trx</th>
                                 <th>Total Omzet</th>
                                 <th>Total Profit</th>
                                 <th>Outlet Pertama</th>
@@ -152,9 +182,12 @@
                             @forelse($sfRanking as $index => $sf)
                             @php($activeRate = $sf->total_outlet > 0 ? round($sf->total_outlet_active / $sf->total_outlet * 100) : 0)
                             <tr>
-                                <td><span class="sf-rank-badge {{ $index < 3 ? 'top-'.$index+1 : '' }}">{{ $index + 1 }}</span></td>
+                                <td><span class="sf-rank-badge {{ $index < 3 ? 'top-'.($index+1) : '' }}">{{ $index + 1 }}</span></td>
                                 <td><span class="outlet-id-badge">{{ $sf->sf_code }}</span></td>
                                 <td><b>{{ $sf->sf_name }}</b></td>
+                                <td><span class="area-badge branch">{{ $sf->branch }}</span></td>
+                                <td><span class="area-badge cluster">{{ $sf->cluster }}</span></td>
+                                <td><span class="area-badge regency">{{ $sf->regency }}</span></td>
                                 <td><b>{{ number_format($sf->total_outlet) }}</b></td>
                                 <td>
                                     <span class="sf-count active">{{ number_format($sf->total_outlet_active) }}</span>
@@ -168,7 +201,7 @@
                                 <td><small>{{ $sf->last_outlet_registered_at ? \Carbon\Carbon::parse($sf->last_outlet_registered_at)->format('d/m/Y') : '—' }}</small></td>
                             </tr>
                             @empty
-                            <tr><td colspan="11" class="empty-state">Belum ada data SF.</td></tr>
+                            <tr><td colspan="14" class="empty-state">Belum ada data ranking SF.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
